@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Poppins } from "next/font/google";
 import { Toaster } from "sonner";
 import { getSettings } from "@/lib/services/settings";
+import { StaleVersionGuard } from "@/components/layout/stale-version-guard";
 import "./globals.css";
 
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-PE" className={`${poppins.variable} ${script.variable}`}>
       <body className="min-h-dvh antialiased">
         {children}
+        <StaleVersionGuard />
         <Toaster position="top-center" richColors closeButton toastOptions={{ classNames: { toast: "font-sans" } }} />
       </body>
     </html>
