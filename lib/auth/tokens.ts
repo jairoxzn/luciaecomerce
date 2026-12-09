@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from "crypto";
 
-function secret() {
+export function secret() {
   const s = process.env.AUTH_SECRET;
   if (!s || s.length < 16) {
     throw new Error("AUTH_SECRET no está configurado (mínimo 16 caracteres). Genera uno con: openssl rand -base64 32");

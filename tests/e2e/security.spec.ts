@@ -28,6 +28,15 @@ test.describe("seguridad web: acciones, cookies y CSRF", () => {
     expect(guest).toMatchObject({ httpOnly: true, secure: true, sameSite: "Lax" });
   });
 
+  test("los comprobantes admiten marcos del mismo sitio (vista previa PDF) y el resto de rutas siguen en DENY", async ({ request }) => {
+    const proof = await request.get("/api/proofs/NO-EXISTE");
+    expect(proof.headers()["x-frame-options"]).toBe("SAMEORIGIN");
+    expect(proof.headers()["content-security-policy"]).toContain("frame-ancestors 'self'");
+    const home = await request.get("/");
+    expect(home.headers()["x-frame-options"]).toBe("DENY");
+    expect(home.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  });
+
   test("los route handlers rechazan otros orígenes, también con X-Forwarded-Host falsificado", async ({ request, baseURL }) => {
     const post = (headers: Record<string, string>) => request.post("/api/orders/NO-EXISTE/proof", { headers, multipart: { x: "1" } });
     expect((await post({ origin: "https://evil.example" })).status()).toBe(403);

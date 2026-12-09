@@ -64,6 +64,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // El panel muestra los comprobantes PDF dentro de un <iframe> del mismo sitio: solo esta ruta admite marcos propios
+      // (el resto sigue con DENY). Debe ir DESPUÉS de la regla general: con la misma cabecera, gana la última.
+      {
+        source: "/api/proofs/:id",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
+        ],
+      },
       // Estáticos de /public: el navegador y la CDN los reutilizan 30 días y los revalidan en segundo plano una semana más.
       // (No son «immutable» porque conservan el mismo nombre: si reemplazas una imagen, renómbrala o espera a que expire.)
       { source: "/demo/:path*", headers: [{ key: "Cache-Control", value: STATIC_CACHE }] },

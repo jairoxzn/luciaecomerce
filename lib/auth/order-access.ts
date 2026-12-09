@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth/session";
 import { secureCookies } from "@/lib/auth/cookies";
+import { secret } from "@/lib/auth/tokens";
 
 /**
  * Acceso a pedidos:
@@ -14,7 +15,7 @@ import { secureCookies } from "@/lib/auth/cookies";
 const COOKIE = "lj_guest_orders";
 
 function sign(payload: string) {
-  return createHmac("sha256", process.env.AUTH_SECRET || "").update(payload).digest("base64url");
+  return createHmac("sha256", secret()).update(payload).digest("base64url"); // exige AUTH_SECRET (≥16 caracteres): nunca firma con clave vacía
 }
 
 async function readCodes(): Promise<string[]> {
