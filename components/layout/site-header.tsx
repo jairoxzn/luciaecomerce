@@ -215,9 +215,10 @@ export function SiteHeader({ storeName, logoUrl, categories }: Props) {
           <Link href="/nosotros" className="rounded-lg px-3 py-3 font-medium hover:bg-brand-tint">Nosotros</Link>
           <Link href="/contacto" className="rounded-lg px-3 py-3 font-medium hover:bg-brand-tint">Contacto</Link>
           <div className="my-3 border-t border-neutral-100" />
+          {/* Visible siempre: sin sesión lleva al inicio de sesión y luego a la cuenta */}
+          <Link href="/mi-cuenta" className="flex items-center gap-3 rounded-lg px-3 py-3 font-medium hover:bg-brand-tint"><User className="h-5 w-5" /> Mi cuenta</Link>
           {user ? (
             <>
-              <Link href="/mi-cuenta" className="rounded-lg px-3 py-3 hover:bg-brand-tint">Mi cuenta</Link>
               <Link href="/mi-cuenta/pedidos" className="rounded-lg px-3 py-3 hover:bg-brand-tint">Mis pedidos</Link>
               {user.role === "ADMIN" && <Link href="/admin/dashboard" className="rounded-lg px-3 py-3 font-medium text-brand hover:bg-brand-tint">Panel administrativo</Link>}
               <button onClick={logout} className="rounded-lg px-3 py-3 text-left text-red-600 hover:bg-red-50">Cerrar sesión</button>

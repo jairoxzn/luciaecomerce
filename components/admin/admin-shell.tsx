@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BarChart3, Bell, Boxes, CreditCard, ExternalLink, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu, Percent, Settings, Share2, ShoppingBag, Shirt, Tags, Ticket, Users, Volume2, VolumeX } from "lucide-react";
+import { BarChart3, Bell, Boxes, CreditCard, ExternalLink, Image as ImageIcon, LayoutDashboard, LogOut, Mail, Menu, Percent, Settings, Share2, ShoppingBag, Shirt, Tags, Ticket, User, Users, Volume2, VolumeX } from "lucide-react";
 import { toast } from "sonner";
 import { logoutAction } from "@/app/actions/auth";
 import { markNotificationsReadAction } from "@/app/admin/actions/notifications";
@@ -75,6 +75,7 @@ function SidebarContent({ logoUrl, storeName, badges, onNavigate }: { logoUrl: s
         })}
       </nav>
       <div className="border-t border-white/10 p-3">
+        <Link href="/mi-cuenta" onClick={onNavigate} className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white"><User className="h-[18px] w-[18px]" /> Mi cuenta</Link>
         <Link href="/" target="_blank" className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white"><ExternalLink className="h-[18px] w-[18px]" /> Ver tienda</Link>
       </div>
     </div>
